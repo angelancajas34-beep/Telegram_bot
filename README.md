@@ -121,28 +121,7 @@ Runtime pipeline (validates, executes, commits to Deno KV atomically)
 Telegram API / Deno KV (just executes effects — no decisions)
 ```
 
-Every state change commits `state`, `audit`, `aggregates`, `outbox`, and
-`queue` together in one Deno KV transaction, so the system never ends up in
-a half-updated state. Full details, including the FSMs for content, tickets,
-and members, live in [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
-
----
-
-## 💾 Data
-
-All state lives in **Deno KV**, namespaced by domain (`users/`, `channels/`,
-`posts/`, `tickets/`, `audit/`, `outbox/`, `queue/`, etc). No external
-database required.
-
----
-
-## 🎯 Where it delivers
-
-| Target | Use case | Bot needs |
-|--------|----------|-----------|
-| **Channels** | Broadcasts, scheduled posts | `post_messages` |
-| **Groups** | Welcome flows, forums, polls, support | Full admin |
-| **Users (1:1)** | FAQ, tickets, reminders, payments | Nothing extra |
+Q, tickets, reminders, payments | Nothing extra |
 
 ---
 
